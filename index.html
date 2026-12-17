@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Anak Karaeng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Seluruh game hidup di dalam #stage (960x540, di-scale otomatis ke layar) -->
+<div id="stage">
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="hudL" class="panel">
+      <div class="row"><b id="pName">Daeng</b><span id="pLv">Lv 1</span></div>
+      <div class="bar hp"><i id="hpFill"></i><span id="hpTxt">70/70</span></div>
+      <div class="bar xp"><i id="xpFill"></i></div>
+      <div id="objective"></div>
+    </div>
+    <div id="hudR">
+      <div id="slots"><div class="slot" id="slot-badik"></div><div class="slot" id="slot-saloka"></div><div class="slot" id="slot-ponto"></div></div>
+      <canvas id="minimap" class="panel" width="120" height="90"></canvas>
+    </div>
+    <div id="mapName" class="panel"></div>
+  </div>
+
+  <div id="prompt" class="hidden"></div>
+  <div id="bubble" class="hidden"><div id="bName"></div><div id="bText"></div><div id="bChoices"></div><div id="bMore">▼</div></div>
+  <div id="toast" class="panel hidden"></div>
+
+  <!-- kartu pusaka -->
+  <div id="lore" class="hidden">
+    <div class="card panel">
+      <div class="top"><img id="loreIcon" alt=""><div><div id="loreName"></div><div id="loreSub"></div><div id="loreElem"></div></div></div>
+      <div id="loreHead"></div><div id="loreBody"></div>
+      <div class="foot"><span id="lorePg"></span><button id="loreNext" class="btn">Lanjut ▶</button></div>
+    </div>
+  </div>
+
+  <!-- BATTLE -->
+  <div id="battle" class="hidden">
+    <div class="hpbox" id="eBox"><div class="top"><b id="eName"></b><span id="eLv"></span></div><div class="bar"><i id="eFill"></i></div><div id="eTag"></div></div>
+    <div class="hpbox" id="pBox"><div class="top"><b id="bpName"></b><span id="bpLv"></span></div><div class="bar"><i id="bpFill"></i></div><div class="num" id="bpNum"></div><div class="bar xp"><i id="bpXp"></i></div><div id="pTag"></div></div>
+    <div id="bPanel" class="panel"><div id="bMsg"></div><button id="bBack" class="hidden" type="button">◀ KEMBALI <small>Esc</small></button><div id="bMenu"></div></div>
+    <div id="quiz" class="panel hidden"><div id="qTag"></div><div id="qText"></div><div id="qOpts"></div></div>
+  </div>
+
+  <div id="fade"></div>
+  <div id="flash"></div>
+
+  <!-- TITLE (video menu-bg.mp4 sudah memuat judul & tombol; di atasnya ada area klik transparan) -->
+  <div id="title">
+    <video id="menuVideo" autoplay muted loop playsinline><source src="assets/menu-bg.webm" type="video/webm"><source src="assets/menu-bg.mp4" type="video/mp4"></video>
+    <button class="hot" id="btnStart" style="left:365px;top:334px;width:232px;height:54px" aria-label="Start Game" data-t="START GAME"></button>
+    <button class="hot" id="btnSettings" style="left:365px;top:399px;width:232px;height:54px" aria-label="Settings" data-t="SETTINGS"></button>
+    <button id="btnContinue" class="pill hidden">▶ Lanjutkan</button>
+    <div class="box fallback"><h1 id="tTitle">PENGABDIAN ARTEFAK</h1><p id="tSub"></p></div>
+    <div id="nameModal" class="modal hidden"><div class="panel"><div class="mt">Siapa namamu, petualang?</div><input id="nameInput" maxlength="12" value="Daeng" autocomplete="off"><div><button id="btnGo" class="btn big">Mulai</button><button id="btnBack" class="btn big alt">Batal</button></div></div></div>
+    <div id="setModal" class="modal hidden"><div class="panel"><div class="mt">Pengaturan</div><div><button id="btnSnd" class="btn big">Suara: ON</button></div><div><button id="btnFull" class="btn big">Layar Penuh</button></div><div class="help">WASD / Panah: jalan · Shift: lari · E / Spasi / Klik: bicara · M: suara</div><div><button id="btnSetClose" class="btn big alt">Tutup</button></div></div></div>
+  </div>
+
+  <!-- ENDING -->
+  <div id="ending" class="hidden">
+    <div class="box"><h1 id="endTitle">TAMAT</h1><p id="endText"></p><ul id="endFacts"></ul><button class="btn big" onclick="location.reload()">Main Lagi</button></div>
+  </div>
+
+  <!-- kontrol sentuh -->
+  <div id="touch" class="hidden">
+    <div id="dpad"><button data-k="ArrowUp">▲</button><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button><button data-k="ArrowDown">▼</button></div>
+    <button id="btnA">A</button>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/world.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
